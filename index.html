@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081847">
+<meta name="robots" content="noindex">
+<title>La News Cinéville</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #081847; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  p { color: #fff; font: 16px/1.4 system-ui, sans-serif; text-align: center; margin: 40vh 20px 0; }
+</style>
+</head>
+<body>
+<script>
+/* Page d'accueil de La News Cinéville : ouvre l'appli de la ville (adresse ?app=ID) dans cette page,
+   sans passer par les comptes Google du téléphone. Les autres paramètres sont transmis à l'appli. */
+(function () {
+  var q = new URLSearchParams(location.search), id = q.get('app') || '';
+  if (!/^[\w-]{20,}$/.test(id)) { document.body.innerHTML = '<p>Adresse incomplète : scannez à nouveau le QR code de l’affiche.</p>'; return; }
+  q.delete('app');
+  var f = document.createElement('iframe');
+  f.src = 'https://script.google.com/macros/s/' + id + '/exec' + (q.toString() ? '?' + q.toString() : '');
+  f.allow = 'clipboard-write';
+  f.title = 'La News Cinéville';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
